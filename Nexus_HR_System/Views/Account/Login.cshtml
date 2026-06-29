@@ -1,0 +1,242 @@
+﻿@model Nexus_HR_System.Models.LoginViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Executive Portal Login - Nexus HR</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #07090e !important;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Luxury Obsidian Vault Wrapper */
+        .obsidian-vault-wrapper {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top, #0f121d 0%, #07090e 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Premium Matte Glass Login Card */
+        .luxury-login-vault {
+            background: rgba(15, 18, 28, 0.4);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(223, 168, 131, 0.15);
+            border-radius: 28px;
+            padding: 55px 45px;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.02);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Logo Node Positioning */
+        .brand-logo-frame {
+            margin-bottom: 25px;
+        }
+
+            .brand-logo-frame img {
+                max-height: 70px;
+                width: auto;
+                filter: drop-shadow(0 0 15px rgba(223, 168, 131, 0.25));
+            }
+
+        .vault-headline {
+            font-family: 'Cinzel', serif;
+            color: #ffffff;
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin: 0 0 10px 0;
+        }
+
+        .metallic-word {
+            color: #dfa883;
+            background: linear-gradient(135deg, #f3d1b9 0%, #dfa883 50%, #b87d55 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .vault-abstract {
+            color: #8a94a6;
+            font-size: 13px;
+            margin-bottom: 30px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Luxury Input System */
+        .luxury-input-field-group {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+            .luxury-input-field-group i {
+                position: absolute;
+                left: 18px;
+                top: 42px; /* Adjusted to account for label spacing */
+                color: #dfa883;
+                font-size: 15px;
+                z-index: 3;
+            }
+
+        .luxury-input-label {
+            font-size: 11px;
+            color: #dfa883;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            display: block;
+        }
+
+        .luxury-form-input {
+            width: 100%;
+            background: rgba(4, 7, 18, 0.5) !important;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            padding: 14px 16px 14px 50px !important;
+            border-radius: 12px !important;
+            color: #ffffff !important;
+            font-size: 14px !important;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+            .luxury-form-input:focus {
+                outline: none !important;
+                border-color: #dfa883 !important;
+                background: rgba(4, 7, 18, 0.8) !important;
+                box-shadow: 0 0 15px rgba(223, 168, 131, 0.15) !important;
+            }
+
+            .luxury-form-input::placeholder {
+                color: #3f4756;
+            }
+
+        /* Luxury Validation Handling */
+        .luxury-validation-alert {
+            background: rgba(220, 53, 69, 0.08) !important;
+            border: 1px solid rgba(220, 53, 69, 0.25) !important;
+            color: #ea868f !important;
+            border-radius: 12px;
+            font-size: 13px;
+            text-align: left;
+            padding: 12px 16px;
+        }
+
+        .luxury-field-error {
+            font-size: 12px;
+            color: #ea868f;
+            margin-top: 6px;
+            display: block;
+            font-weight: 300;
+        }
+
+        /* Action Controls */
+        .btn-vault-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #dfa883 0%, #c9936e 100%);
+            color: #040712;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            text-transform: uppercase;
+            margin-top: 15px;
+            box-shadow: 0 8px 25px rgba(223, 168, 131, 0.2);
+        }
+
+            .btn-vault-submit:hover {
+                box-shadow: 0 12px 30px rgba(223, 168, 131, 0.4);
+                transform: translateY(-2px);
+            }
+
+        .switch-portal-route {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #8a94a6;
+        }
+
+            .switch-portal-route a {
+                color: #dfa883;
+                text-decoration: none !important;
+                font-weight: 500;
+                transition: color 0.2s ease;
+            }
+
+                .switch-portal-route a:hover {
+                    color: #f3d1b9;
+                }
+    </style>
+</head>
+<body>
+
+    <div class="obsidian-vault-wrapper">
+
+        <div class="luxury-login-vault">    
+            <div class="brand-logo-frame">
+                <img src="/Content/images/nexus-logo.png?v=2" class="brand-logo-img" alt="Nexus Shield" />
+            </div>
+
+            <h2 class="vault-headline">Executive <span class="metallic-word">Portal</span></h2>
+            <p class="vault-abstract">Provide authenticated credentials to establish your secure organizational database connection loop.</p>
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { id = "secureModelLoginForm" }))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(true, "", new { @class = "luxury-validation-alert mb-4 alert" })
+
+                <div class="luxury-input-field-group">
+                    @Html.LabelFor(m => m.EmployeeNo, new { @class = "luxury-input-label" })
+                    <i class="fa-solid fa-user-shield"></i>
+                    @Html.TextBoxFor(m => m.EmployeeNo, new { @class = "luxury-form-input", placeholder = "e.g., HR101", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.EmployeeNo, "", new { @class = "luxury-field-error" })
+                </div>
+
+                <div class="luxury-input-field-group">
+                    @Html.LabelFor(m => m.Password, new { @class = "luxury-input-label" })
+                    <i class="fa-solid fa-lock"></i>
+                    @Html.PasswordFor(m => m.Password, new { @class = "luxury-form-input", placeholder = "••••••••" })
+                    @Html.ValidationMessageFor(m => m.Password, "", new { @class = "luxury-field-error" })
+                </div>
+
+                <button type="submit" class="btn-vault-submit">Verify & Access Node</button>
+            }
+
+            <div class="switch-portal-route">
+                New enterprise operator? <a href="@Url.Action("Signup", "Account")">Provision Profile</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

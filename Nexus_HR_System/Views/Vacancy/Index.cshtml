@@ -1,0 +1,276 @@
+﻿@model IEnumerable<Nexus_HR_System.Models.Vacancy>
+
+@{
+    ViewBag.Title = "All Vacancies";
+    string empNo = Session["EmployeeNo"]?.ToString() ?? "";
+    string deptId = Session["Department_Id"]?.ToString() ?? "";
+    bool isHR = empNo.StartsWith("HR") || deptId == "D0001";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background-color: #07090e !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Luxury Workspace Wrapper with Navbar Clearance */
+    .obsidian-table-container {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: radial-gradient(circle at bottom right, #0f121d 0%, #07090e 100%);
+        padding: 130px 20px 100px 20px; /* Navbar layout clearance */
+        min-height: 90vh;
+        position: relative;
+    }
+
+    /* Premium Matte Glass Framework Vault */
+    .luxury-datagrid-vault {
+        background: rgba(15, 18, 28, 0.4);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(223, 168, 131, 0.15);
+        border-radius: 24px;
+        padding: 40px;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.02);
+        position: relative;
+        z-index: 2;
+    }
+
+    .vault-headline {
+        font-family: 'Cinzel', serif;
+        color: #ffffff;
+        font-size: 26px;
+        letter-spacing: 2px;
+        margin: 0 0 5px 0;
+        text-align: left;
+    }
+
+    .metallic-word {
+        color: #dfa883;
+        background: linear-gradient(135deg, #f3d1b9 0%, #dfa883 50%, #b87d55 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+    }
+
+    .vault-divider {
+        border-color: rgba(223, 168, 131, 0.15) !important;
+        margin-top: 15px;
+        margin-bottom: 30px;
+    }
+
+    /* Responsive Premium Table Matrix Layout */
+    .luxury-responsive-wrapper {
+        overflow-x: auto;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: rgba(4, 7, 18, 0.2);
+    }
+
+    .luxury-datagrid {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        margin: 0;
+    }
+
+        .luxury-datagrid thead {
+            background: rgba(15, 18, 28, 0.8);
+            border-bottom: 1px solid rgba(223, 168, 131, 0.2);
+        }
+
+        .luxury-datagrid th {
+            font-family: 'Cinzel', serif;
+            color: #dfa883;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 18px 20px;
+        }
+
+        .luxury-datagrid tbody tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            transition: background-color 0.3s ease;
+        }
+
+            .luxury-datagrid tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            .luxury-datagrid tbody tr:hover {
+                background-color: rgba(223, 168, 131, 0.02);
+            }
+
+        .luxury-datagrid td {
+            padding: 16px 20px;
+            color: #ffffff;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+    /* Column Typography Elements */
+    .id-node-text {
+        font-family: monospace;
+        letter-spacing: 1px;
+        color: #8a94a6;
+    }
+
+    .title-node-text {
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+
+    .dept-node-badge {
+        color: #8a94a6;
+        font-size: 13.5px;
+    }
+
+    /* Custom Badges & Timestamps */
+    .luxury-badge-pill {
+        background: rgba(223, 168, 131, 0.12);
+        border: 1px solid rgba(223, 168, 131, 0.3);
+        color: #dfa883;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 12.5px;
+        display: inline-block;
+    }
+
+    .timestamp-alert {
+        color: #ea868f;
+        font-weight: 600;
+        font-size: 13.5px;
+        letter-spacing: 0.5px;
+    }
+
+    .timestamp-null {
+        color: #3f4756;
+        font-style: italic;
+        font-size: 13px;
+    }
+
+    /* Actions Matrix System */
+    .actions-flex-cell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .btn-action-node {
+        text-decoration: none !important;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 8px 16px;
+        border-radius: 8px;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn-node-edit {
+        background: rgba(223, 168, 131, 0.1);
+        color: #dfa883 !important;
+        border: 1px solid rgba(223, 168, 131, 0.3);
+    }
+
+        .btn-node-edit:hover {
+            background: linear-gradient(135deg, #dfa883 0%, #c9936e 100%);
+            color: #040712 !important;
+            box-shadow: 0 4px 15px rgba(223, 168, 131, 0.25);
+        }
+
+    .btn-node-details {
+        background: rgba(255, 255, 255, 0.02);
+        color: #8a94a6 !important;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+        .btn-node-details:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+</style>
+
+<div class="obsidian-table-container">
+
+    <div class="luxury-datagrid-vault">
+
+        <h2 class="vault-headline">Available <span class="metallic-word">Vacancies</span> Repository</h2>
+        <hr class="vault-divider" />
+
+        <div class="luxury-responsive-wrapper">
+            <table class="luxury-datagrid">
+                <thead>
+                    <tr>
+                        <th>Vacancy ID</th>
+                        <th>Vacancy Title</th>
+                        <th>Department Segment</th>
+                        <th>Allocation Slots</th>
+                        <th>Lifecycle Close</th>
+                        <th style="text-align: center;">Actions Terminal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="id-node-text">@item.Vacancy_Id</td>
+
+                            <td class="title-node-text">@item.Vacancy_Title</td>
+
+                            <td class="dept-node-badge"><i class="fa-solid fa-network-wired" style="color: rgba(223,168,131,0.4); margin-right: 6px;"></i> @item.Department_Id</td>
+
+                            <td>
+                                <span class="luxury-badge-pill">
+                                    @item.Openings_Count Positions
+                                </span>
+                            </td>
+
+                            <td>
+                                @if (item.Target_Close_Date != null)
+                                {
+                                    <span class="timestamp-alert">
+                                        <i class="fa-regular fa-clock" style="margin-right: 4px;"></i> @Convert.ToDateTime(item.Target_Close_Date).ToString("yyyy-MM-dd")
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="timestamp-null">Persistent Node</span>
+                                }
+                            </td>
+
+                            <td>
+                                <div class="actions-flex-cell" style="justify-content: center;">
+                                    @if (isHR)
+                                    {
+                                        <a href="@Url.Action("Edit", "Vacancy", new { id = item.Vacancy_Id, Vacancy_Id = item.Vacancy_Id })" class="btn-action-node btn-node-edit">
+                                            <i class="fa-solid fa-pen-to-square"></i> Edit
+                                        </a>
+                                    }
+
+                                    <a href="@Url.Action("Details", "Vacancy", new { id = item.Vacancy_Id, Vacancy_Id = item.Vacancy_Id })" class="btn-action-node btn-node-details">
+                                        <i class="fa-solid fa-circle-info"></i> Details
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>

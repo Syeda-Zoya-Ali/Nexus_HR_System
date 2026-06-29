@@ -1,0 +1,401 @@
+﻿@{
+    ViewBag.Title = "Nexus HR - Luxury Workspace";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background-color: #07090e !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Luxury Obsidian Black Wrapper */
+    .obsidian-landing-wrapper {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: radial-gradient(circle at top right, #0f121d 0%, #07090e 100%);
+        padding: 60px 20px 120px 20px;
+        position: relative;
+    }
+
+        /* Subtle Rose Gold Ambient Light Background */
+        .obsidian-landing-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(223, 168, 131, 0.04) 0%, rgba(0,0,0,0) 70%);
+            top: -5%;
+            right: 5%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+    /* Luxury High-End Minimalist Hero Card */
+    .luxury-matte-card {
+        background: rgba(15, 18, 28, 0.4);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(223, 168, 131, 0.12);
+        border-radius: 28px;
+        padding: 90px 40px;
+        max-width: 1100px;
+        margin: 40px auto 80px auto;
+        text-align: center;
+        box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+        position: relative;
+        z-index: 2;
+    }
+
+    .rose-gold-tag {
+        border: 1px solid rgba(223, 168, 131, 0.3);
+        background: rgba(223, 168, 131, 0.03);
+        color: #dfa883;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        padding: 8px 24px;
+        border-radius: 50px;
+        display: inline-block;
+        margin-bottom: 35px;
+    }
+
+    .luxury-headline {
+        font-family: 'Cinzel', serif;
+        color: #ffffff;
+        font-weight: 500;
+        font-size: 56px;
+        line-height: 1.2;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+    }
+
+    .metallic-word {
+        color: #dfa883;
+        background: linear-gradient(135deg, #f3d1b9 0%, #dfa883 50%, #b87d55 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+    }
+
+    .luxury-abstract {
+        color: #8a94a6;
+        font-size: 17px;
+        max-width: 720px;
+        margin: 0 auto 50px auto;
+        line-height: 1.8;
+        font-weight: 300;
+    }
+
+    /* Premium Button Framework */
+    .luxury-action-cluster {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .btn-luxury-metallic {
+        font-weight: 500;
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 16px 38px;
+        border-radius: 12px;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        text-decoration: none !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+    }
+
+    .btn-luxury-solid {
+        background: linear-gradient(135deg, #dfa883 0%, #c9936e 100%);
+        color: #07090e !important;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(223, 168, 131, 0.2);
+    }
+
+        .btn-luxury-solid:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(223, 168, 131, 0.45);
+        }
+
+    .btn-luxury-outline {
+        background: rgba(255, 255, 255, 0.02);
+        color: #dfa883 !important;
+        border: 1px solid rgba(223, 168, 131, 0.3);
+    }
+
+        .btn-luxury-outline:hover {
+            background: rgba(223, 168, 131, 0.08);
+            border-color: #dfa883;
+            transform: translateY(-3px);
+        }
+
+    .btn-luxury-light-white {
+        background: rgba(255, 255, 255, 0.03);
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+        .btn-luxury-light-white:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #ffffff;
+            transform: translateY(-3px);
+        }
+
+    /* Section Divider */
+    .section-divider-title {
+        text-align: center;
+        font-family: 'Cinzel', serif;
+        color: #ffffff;
+        font-size: 28px;
+        letter-spacing: 3px;
+        margin: 100px 0 50px 0;
+        position: relative;
+    }
+
+        .section-divider-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 1px;
+            background: #dfa883;
+            margin: 15px auto 0 auto;
+        }
+
+    /* Grid Layouts */
+    .obsidian-grid {
+        max-width: 1100px;
+        margin: 0 auto 80px auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .obsidian-card {
+        background: rgba(15, 18, 28, 0.3);
+        border: 1px solid rgba(223, 168, 131, 0.08);
+        border-radius: 20px;
+        padding: 45px 35px;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        text-align: left;
+    }
+
+        .obsidian-card:hover {
+            background: rgba(15, 18, 28, 0.55);
+            border-color: rgba(223, 168, 131, 0.3);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .obsidian-card i {
+            font-size: 32px;
+            color: #dfa883;
+            margin-bottom: 25px;
+            display: block;
+            text-shadow: 0 0 15px rgba(223, 168, 131, 0.3);
+        }
+
+        .obsidian-card h3 {
+            color: #ffffff;
+            font-family: 'Cinzel', serif;
+            font-size: 19px;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .obsidian-card p {
+            color: #8a94a6;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+            font-weight: 300;
+        }
+
+    /* 💎 NEW STYLISH SYSTEM ECOSYSTEM MATRIX BLOCK (Replaced System Gateways) */
+    .ecosystem-matrix-strip {
+        max-width: 1100px;
+        margin: 60px auto 90px auto;
+        background: linear-gradient(135deg, rgba(15,18,28,0.6) 0%, rgba(6,9,16,0.6) 100%);
+        border: 1px solid rgba(223, 168, 131, 0.15);
+        border-radius: 24px;
+        padding: 60px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+    }
+
+    @@media (max-width: 850px) {
+        .ecosystem-matrix-strip {
+            grid-template-columns: 1fr;
+            padding: 40px 30px;
+        }
+    }
+
+    .ecosystem-info-left h2 {
+        font-family: 'Cinzel', serif;
+        color: #ffffff;
+        font-size: 32px;
+        line-height: 1.3;
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+
+    .ecosystem-info-left p {
+        color: #8a94a6;
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 30px;
+        font-weight: 300;
+    }
+
+    .ecosystem-perks-right {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .perk-item-node {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .perk-icon-ring {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 1px solid rgba(223, 168, 131, 0.3);
+        background: rgba(223, 168, 131, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #dfa883;
+        font-size: 16px;
+        flex-shrink: 0;
+        box-shadow: 0 0 15px rgba(223, 168, 131, 0.1);
+    }
+
+    .perk-text-block h4 {
+        color: #ffffff;
+        font-family: 'Cinzel', serif;
+        font-size: 15px;
+        margin: 0 0 6px 0;
+        letter-spacing: 1px;
+    }
+
+    .perk-text-block p {
+        color: #8a94a6;
+        font-size: 13.5px;
+        margin: 0;
+        line-height: 1.6;
+        font-weight: 300;
+    }
+</style>
+
+<div class="obsidian-landing-wrapper">
+
+    <div class="luxury-matte-card">
+        <span class="rose-gold-tag">✦ Strategic Resource Matrix</span>
+        <h1 class="luxury-headline">Intellectual Talent <br />At <span class="metallic-word">Nexus Corporate</span></h1>
+
+        <p class="luxury-abstract">
+            Orchestrate high-performance interview loops, sync organizational vacancy nodes, and evaluate candidates on an elite matte interface tailored to your brand identity.
+        </p>
+
+        <div class="luxury-action-cluster">
+            <a href="@Url.Action("Login", "Account")" class="btn-luxury-metallic btn-luxury-solid"><i class="fa-solid fa-unlock-keyhole"></i> Employee Login</a>
+            <a href="@Url.Action("Signup", "Account")" class="btn-luxury-metallic btn-luxury-light-white"><i class="fa-solid fa-user-plus"></i> Employee Signup</a>
+            <a href="@Url.Action("About", "Home")" class="btn-luxury-metallic btn-luxury-outline"><i class="fa-solid fa-compass"></i> Core Vision</a>
+        </div>
+    </div>
+
+    <h2 class="section-divider-title">Architectural Standards</h2>
+    <div class="obsidian-grid">
+        <div class="obsidian-card">
+            <i class="fa-solid fa-cubes"></i>
+            <h3>Integrated Framework</h3>
+            <p>Direct relational database queries bypass standard memory latency, rendering real-time data status synchronization instantly.</p>
+        </div>
+        <div class="obsidian-card">
+            <i class="fa-solid fa-signature"></i>
+            <h3>Luxury Security</h3>
+            <p>Strict active state checking blocks unsafe routing commands, maintaining corporate session isolation flawlessly.</p>
+        </div>
+        <div class="obsidian-card">
+            <i class="fa-solid fa-sliders"></i>
+            <h3>Fluid Automation</h3>
+            <p>Transactional writes dispatch dual updates to both applicants and interview registries simultaneously in clean cycles.</p>
+        </div>
+    </div>
+
+    <h2 class="section-divider-title">Platform Intelligence</h2>
+    <div class="ecosystem-matrix-strip">
+
+        <div class="ecosystem-info-left">
+            <h2>Next-Gen <br />Human Capital <br /><span class="metallic-word">Optimization</span></h2>
+            <p>Bypass outdated clunky forms and spreadsheets. Nexus delivers a modern workspace calibrated for speed, fluid navigation, and complete organizational data control.</p>
+
+            <div class="luxury-action-cluster" style="justify-content: flex-start;">
+                <a href="@Url.Action("Index", "Vacancy")" class="btn-luxury-metallic btn-luxury-solid"><i class="fa-solid fa-briefcase"></i> View Vacancies</a>
+            </div>
+        </div>
+
+        <div class="ecosystem-perks-right">
+
+            <div class="perk-item-node">
+                <div class="perk-icon-ring"><i class="fa-solid fa-chart-pie"></i></div>
+                <div class="perk-text-block">
+                    <h4>Predictive Diagnostics</h4>
+                    <p>Analyze department performance and recruitment bottlenecks before they affect operations.</p>
+                </div>
+            </div>
+
+            <div class="perk-item-node">
+                <div class="perk-icon-ring"><i class="fa-solid fa-bolt"></i></div>
+                <div class="perk-text-block">
+                    <h4>Instant Dispatch Sync</h4>
+                    <p>Automated offer dispatches and scheduling updates execute under less than 200ms latency.</p>
+                </div>
+            </div>
+
+            <div class="perk-item-node">
+                <div class="perk-icon-ring"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="perk-text-block">
+                    <h4>Enterprise Vault Encryption</h4>
+                    <p>Candidate profiles and payroll ledgers are sealed within secure active database blocks.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <h2 class="section-divider-title">Portal Gateways</h2>
+    <div class="luxury-action-cluster" style="margin-top: 40px;">
+        <a href="@Url.Action("Login", "Account")" class="btn-luxury-metallic btn-luxury-solid">
+            <i class="fa-solid fa-unlock-keyhole"></i> Employee Login
+        </a>
+
+        <a href="@Url.Action("Signup", "Account")" class="btn-luxury-metallic btn-luxury-light-white">
+            <i class="fa-solid fa-user-plus"></i> Employee Signup
+        </a>
+
+        <a href="@Url.Action("Contact", "Home")" class="btn-luxury-metallic btn-luxury-outline">
+            <i class="fa-solid fa-paper-plane"></i> Contact HQ
+        </a>
+    </div>
+
+</div>

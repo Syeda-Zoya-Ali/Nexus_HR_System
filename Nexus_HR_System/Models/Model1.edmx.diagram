@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="f25d767719d24b4faf5b6c434431b992" Name="Diagram1">
+        <EntityTypeShape EntityType="Nexus_HR_DBModel.Applicant_Vacancy" Width="1.5" PointX="10.5" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Nexus_HR_DBModel.Applicant" Width="1.5" PointX="8.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Nexus_HR_DBModel.Department" Width="1.5" PointX="0.75" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Nexus_HR_DBModel.Employee" Width="1.5" PointX="3" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Nexus_HR_DBModel.Interview" Width="1.5" PointX="5.25" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Nexus_HR_DBModel.Vacancy" Width="1.5" PointX="8.25" PointY="4.125" IsExpanded="true" />
+        <AssociationConnector Association="Nexus_HR_DBModel.FK__Applicant__Appli__35BCFE0A" ManuallyRouted="false" />
+        <AssociationConnector Association="Nexus_HR_DBModel.FK__Applicant__Vacan__36B12243" ManuallyRouted="false" />
+        <AssociationConnector Association="Nexus_HR_DBModel.FK__Interviews__3D5E1FD2" ManuallyRouted="false" />
+        <AssociationConnector Association="Nexus_HR_DBModel.FK__Employees__Depar__267ABA7A" ManuallyRouted="false" />
+        <AssociationConnector Association="Nexus_HR_DBModel.FK__Vacancies__Depar__2E1BDC42" ManuallyRouted="false" />
+        <AssociationConnector Association="Nexus_HR_DBModel.FK__Interview__Inter__3C69FB99" ManuallyRouted="false" />
+        <AssociationConnector Association="Nexus_HR_DBModel.FK__Vacancies__Owned__2A4B4B5E" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,654 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Nexus Luxury Engine</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        /* 🎭 PIXEL-PERFECT DESIGN MATRIX */
+        :root {
+            --bg-master: #040712;
+            --bg-navbar: rgba(6, 10, 24, 0.75);
+            --bg-footer: #02040a;
+            --border-glow-line: rgba(223, 168, 131, 0.25);
+            --border-subtle: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --rose-gold: #dfa883;
+            --rose-gold-glow: 0 0 20px rgba(223, 168, 131, 0.4);
+            --laser-gradient: linear-gradient(90deg, transparent, rgba(223, 168, 131, 0.5), transparent);
+            --logo-filter: none;
+        }
+
+        [data-theme="light"] {
+            --bg-master: #f8fafc;
+            --bg-navbar: rgba(255, 255, 255, 0.8);
+            --bg-footer: #ffffff;
+            --border-glow-line: rgba(184, 125, 85, 0.35);
+            --border-subtle: rgba(0, 0, 0, 0.07);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --rose-gold: #b87d55;
+            --rose-gold-glow: 0 0 15px rgba(184, 125, 85, 0.2);
+            --laser-gradient: linear-gradient(90deg, transparent, rgba(184, 125, 85, 0.4), transparent);
+            --logo-filter: brightness(0.2) contrast(1.2);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-master);
+            color: var(--text-primary);
+            margin: 0;
+            padding-top: 110px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 👑 NAVBAR LOGO SECTION - LARGER & SHARPER */
+        .premium-navbar {
+            background: var(--bg-navbar) !important;
+            backdrop-filter: blur(30px) !important;
+            -webkit-backdrop-filter: blur(30px) !important;
+            border-bottom: 1px solid var(--border-subtle) !important;
+            padding: 16px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+        }
+
+        .brand-logo-frame {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none !important;
+        }
+
+        /* 🌟 Navbar Logo Ko Bada Kiya (From 48px to 56px) */
+        .logo-circle-container {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 1px solid var(--border-glow-line);
+            box-shadow: var(--rose-gold-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(4, 7, 18, 0.6);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .brand-logo-img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            filter: var(--logo-filter);
+        }
+
+        .brand-text {
+            font-family: 'Cinzel', serif;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+            .brand-text span {
+                color: var(--rose-gold);
+            }
+
+        /* Center Nav links Cluster */
+        .nav-links-cluster {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .nav-item-link {
+            color: var(--text-secondary) !important;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .nav-item-link i {
+                font-size: 16px;
+                color: var(--text-secondary);
+                transition: all 0.3s ease;
+            }
+
+            .nav-item-link:hover, .nav-item-wrapper.active .nav-item-link {
+                color: var(--text-primary) !important;
+            }
+
+                .nav-item-link:hover i, .nav-item-wrapper.active i {
+                    color: var(--rose-gold);
+                    transform: translateY(-2px);
+                    text-shadow: 0 0 10px var(--rose-gold);
+                }
+
+        .nav-dot-flare {
+            width: 5px;
+            height: 5px;
+            background-color: var(--rose-gold);
+            border-radius: 50%;
+            margin-top: 6px;
+            opacity: 0;
+            box-shadow: 0 0 12px var(--rose-gold), 0 0 6px #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item-link:hover + .nav-dot-flare,
+        .nav-item-wrapper.active .nav-dot-flare {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .nav-right-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .theme-toggle-node {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-glow-line);
+            color: var(--rose-gold);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn-pill-luxury {
+            background: linear-gradient(90deg, rgba(5,8,22,0.9), rgba(16,23,46,0.9));
+            border: 1px solid var(--rose-gold);
+            color: #ffffff !important;
+            padding: 11px 26px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--rose-gold-glow);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+            .nav-btn-pill-luxury:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 0 25px var(--rose-gold);
+                background: var(--rose-gold);
+                color: #040712 !important;
+            }
+
+        .main-content-render {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 🖤 HIGH-END EXPANDED EXECUTIVE FOOTER BLOCK */
+        .premium-footer {
+            background: var(--bg-footer);
+            border-top: 1px solid var(--border-subtle);
+            padding: 80px 40px 30px 40px;
+            position: relative;
+            transition: background-color 0.4s ease;
+        }
+
+        /* Laser-cut line positioned precisely under the central medallion row */
+        .footer-laser-divider-line {
+            position: absolute;
+            top: 155px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--laser-gradient);
+            z-index: 1;
+        }
+
+        .footer-primary-row {
+            max-width: 1300px;
+            margin: 0 auto 60px auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-brand-meta h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 32px; /* Bigger Brand Text */
+            letter-spacing: 5px;
+            margin: 0 0 6px 0;
+            color: var(--text-primary);
+        }
+
+        .footer-brand-meta p {
+            font-size: 11px;
+            color: var(--text-secondary);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* 🌟 Footer Center Shield Medallion Ko Kafi Bada Kiya (From 110px to 150px) */
+        .footer-medallion-center-frame {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 1px solid var(--border-glow-line);
+            box-shadow: 0 0 35px rgba(223, 168, 131, 0.5), inset 0 0 25px rgba(0,0,0,0.9);
+            background: #040712;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.4s ease;
+        }
+
+            .footer-medallion-center-frame:hover {
+                transform: rotate(5deg) scale(1.08);
+            }
+
+        .footer-center-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: var(--logo-filter);
+        }
+
+        .footer-motto-block {
+            text-align: right;
+        }
+
+        .footer-motto-script {
+            font-family: 'Cinzel', serif;
+            font-style: italic;
+            font-size: 22px;
+            color: var(--rose-gold);
+            margin: 0 0 6px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-motto-sub {
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* 🌟 NEW DETAIL LINK STRUCTURE (4-Column Mega Grid) */
+        .footer-detailed-grid {
+            max-width: 1300px;
+            margin: 0 auto 60px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-grid-column h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--text-primary);
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0 0 25px 0;
+            position: relative;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(223, 168, 131, 0.15);
+            display: inline-block;
+        }
+
+        .footer-grid-column p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0 0 15px 0;
+            font-weight: 300;
+        }
+
+        .footer-links-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+            .footer-links-list li {
+                margin-bottom: 12px;
+            }
+
+            .footer-links-list a {
+                color: var(--text-secondary);
+                font-size: 13px;
+                text-decoration: none !important;
+                transition: all 0.3s ease;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-weight: 400;
+            }
+
+                .footer-links-list a::before {
+                    content: '•';
+                    color: var(--rose-gold);
+                    font-size: 10px;
+                    transition: transform 0.3s ease;
+                }
+
+                .footer-links-list a:hover {
+                    color: var(--text-primary);
+                    transform: translateX(4px);
+                }
+
+        .footer-contact-info li {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 300;
+        }
+
+        .footer-contact-info i {
+            color: var(--rose-gold);
+            font-size: 14px;
+            width: 16px;
+        }
+
+        /* Base Bar Fine Print Layer */
+        .footer-secondary-base {
+            max-width: 1300px;
+            margin: 0 auto;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-circle-node {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border-glow-line);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none !important;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.01);
+        }
+
+            .social-circle-node:hover {
+                color: #040712;
+                background-color: var(--rose-gold);
+                border-color: var(--rose-gold);
+                transform: translateY(-3px);
+                box-shadow: var(--rose-gold-glow);
+            }
+
+        .footer-copyright {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin: 0;
+            letter-spacing: 0.5px;
+            font-weight: 300;
+        }
+
+        .footer-trust-badge {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--rose-gold);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="premium-navbar">
+        <div class="nav-container">
+
+            <a href="@Url.Action("Index", "Home")" class="brand-logo-frame">
+                <div class="logo-circle-container">
+                    <img src="/Content/images/nexus-logo.png?v=2" class="brand-logo-img" alt="Nexus Shield" />
+                </div>
+                <div class="brand-text">Nexus<span>.HR</span></div>
+            </a>
+
+            <ul class="nav-links-cluster">
+                <li class="nav-item-wrapper active">
+                    <a href="@Url.Action("Index", "Home")" class="nav-item-link">
+                        <i class="fa-solid fa-house-chimney"></i> Home
+                    </a>
+                    <div class="nav-dot-flare"></div>
+                </li>
+                <li class="nav-item-wrapper">
+                    <a href="@Url.Action("About", "Home")" class="nav-item-link">
+                        <i class="fa-solid fa-compass"></i> Vision
+                    </a>
+                    <div class="nav-dot-flare"></div>
+                </li>
+                <li class="nav-item-wrapper">
+                    <a href="@Url.Action("Index", "Vacancy")" class="nav-item-link">
+                        <i class="fa-solid fa-briefcase"></i> Vacancies
+                    </a>
+                    <div class="nav-dot-flare"></div>
+                </li>
+                <li class="nav-item-wrapper">
+                    <a href="@Url.Action("Contact", "Home")" class="nav-item-link">
+                        <i class="fa-solid fa-envelope"></i> Contact
+                    </a>
+                    <div class="nav-dot-flare"></div>
+                </li>
+            </ul>
+
+            <div class="nav-right-actions">
+                <button type="button" class="theme-toggle-node" id="luxuryThemeToggleNode" title="Switch Workspace Aura">
+                    <i class="fa-solid fa-moon" id="luxuryIconNode"></i>
+                </button>
+
+                @if (Session["EmployeeNo"] == null)
+                {
+                    <a href="@Url.Action("Login", "Account")" class="nav-btn-pill-luxury">
+                        <i class="fa-solid fa-crown"></i> Portal Access <i class="fa-solid fa-chevron-right" style="font-size: 9px; margin-left: 2px;"></i>
+                    </a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Logout", "Account")" class="nav-btn-pill-luxury" style="border-color: rgba(239,68,68,0.5); box-shadow: 0 0 15px rgba(239,68,68,0.15);">
+                        <i class="fa-solid fa-power-off"></i> Sign Out
+                    </a>
+                }
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="main-content-render">
+        @RenderBody()
+    </div>
+
+    <footer class="premium-footer">
+        <div class="footer-laser-divider-line"></div>
+
+        <div class="footer-primary-row">
+
+            <div class="footer-brand-meta">
+                <h2>NEXUS</h2>
+                <p>HR System Architecture</p>
+            </div>
+
+            <div class="footer-medallion-center-frame">
+                <img src="/Content/images/nexus-logo.png?v=2" class="footer-center-logo-img" alt="Medallion Stamp" />
+            </div>
+
+            <div class="footer-motto-block">
+                <p class="footer-motto-script">Connecting People · Empowering Growth</p>
+                <p class="footer-motto-sub">Building Excellence Together</p>
+            </div>
+
+        </div>
+
+        <div class="footer-detailed-grid">
+
+            <div class="footer-grid-column">
+                <h4>Core Essence</h4>
+                <p>An elite, high-performance relational framework architected for precision recruitment loops, security matrix optimization, and seamless human capital synchronization.</p>
+            </div>
+
+            <div class="footer-grid-column">
+                <h4>System Nodes</h4>
+                <ul class="footer-links-list">
+                    <li><a href="@Url.Action("Index", "Home")">Dashboard Base</a></li>
+                    <li><a href="@Url.Action("About", "Home")">Core Vision</a></li>
+                    <li><a href="@Url.Action("Index", "Vacancy")">Vacancy Registry</a></li>
+                    <li><a href="@Url.Action("Contact", "Home")">Secure Line</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-grid-column">
+                <h4>Portal Links</h4>
+                <ul class="footer-links-list">
+                    <li><a href="@Url.Action("Login", "Account")">Executive Login</a></li>
+                    <li><a href="@Url.Action("Signup", "Account")">Register Node</a></li>
+                    <li><a href="#">Privacy Protocol</a></li>
+                    <li><a href="#">System Terms</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-grid-column">
+                <h4>HQ Inquiries</h4>
+                <ul class="footer-contact-info" style="list-style:none; padding:0; margin:0;">
+                    <li><i class="fa-solid fa-building-shield"></i> Nexus Enterprise Suite, Floor 26</li>
+                    <li><i class="fa-solid fa-headset"></i> +1 (800) 555-NEXUS</li>
+                    <li><i class="fa-solid fa-microchip"></i> corporate@nexus-hr.solutions</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-secondary-base">
+
+            <div class="footer-social-links">
+                <a href="#" class="social-circle-node"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-circle-node"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="social-circle-node"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-circle-node"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+
+            <p class="footer-copyright">
+                © 2026 Nexus HR System. Engineering Enterprise Solutions. All rights reserved.
+            </p>
+
+            <div class="footer-trust-badge">
+                <i class="fa-solid fa-shield-halved"></i> Secure • Reliable • Trusted
+            </div>
+
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    <script>
+        const themeBtn = document.getElementById('luxuryThemeToggleNode');
+        const themeIcon = document.getElementById('luxuryIconNode');
+
+        const cachedTheme = localStorage.getItem('nexus-premium-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', cachedTheme);
+        toggleIconAura(cachedTheme);
+
+        themeBtn.addEventListener('click', () => {
+            const activeState = document.documentElement.getAttribute('data-theme');
+            const nextState = activeState === 'dark' ? 'light' : 'dark';
+
+            document.documentElement.setAttribute('data-theme', nextState);
+            localStorage.setItem('nexus-premium-theme', nextState);
+            toggleIconAura(nextState);
+        });
+
+        function toggleIconAura(targetMode) {
+            if (targetMode === 'light') {
+                themeIcon.className = 'fa-solid fa-sun';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon';
+            }
+        }
+    </script>
+</body>
+</html>

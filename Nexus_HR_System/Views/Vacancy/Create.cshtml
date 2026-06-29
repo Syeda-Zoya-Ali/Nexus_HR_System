@@ -1,0 +1,231 @@
+﻿@model Nexus_HR_System.Models.Vacancy
+
+@{
+    ViewBag.Title = "Create Vacancy";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background-color: #07090e !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Luxury Workspace Wrapper with Navbar Clearance */
+    .obsidian-form-container {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: radial-gradient(circle at top left, #0f121d 0%, #07090e 100%);
+        padding: 130px 20px 100px 20px; /* 👈 Clearance for floating/fixed Navbars */
+        min-height: 90vh;
+        position: relative;
+    }
+
+    /* Premium Matte Glass Form Vault */
+    .luxury-form-vault {
+        background: rgba(15, 18, 28, 0.4);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(223, 168, 131, 0.15);
+        border-radius: 28px;
+        padding: 50px 45px;
+        max-width: 800px;
+        width: 100%;
+        margin: 0 auto;
+        box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.02);
+        position: relative;
+        z-index: 2;
+    }
+
+    .form-headline {
+        font-family: 'Cinzel', serif;
+        color: #ffffff;
+        font-size: 28px;
+        letter-spacing: 2px;
+        margin: 0 0 10px 0;
+        text-align: center;
+    }
+
+    .metallic-word {
+        color: #dfa883;
+        background: linear-gradient(135deg, #f3d1b9 0%, #dfa883 50%, #b87d55 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+    }
+
+    .form-abstract {
+        color: #8a94a6;
+        font-size: 13.5px;
+        margin-bottom: 40px;
+        font-weight: 300;
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    /* Form Layout Grid Components */
+    .luxury-field-row {
+        margin-bottom: 25px;
+        text-align: left;
+    }
+
+    .luxury-input-label {
+        font-size: 11px;
+        color: #dfa883;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+        font-weight: 500;
+        display: block;
+    }
+
+    /* Overriding Framework Elements gracefully */
+    .luxury-form-vault .form-control,
+    .luxury-form-vault input[type="text"],
+    .luxury-form-vault input[type="number"],
+    .luxury-form-vault input[type="date"],
+    .luxury-form-vault select,
+    .luxury-form-vault textarea {
+        width: 100% !important;
+        background: rgba(4, 7, 18, 0.5) !important;
+        border: 1px solid rgba(255,255,255,0.08) !important;
+        padding: 14px 18px !important;
+        border-radius: 12px !important;
+        color: #ffffff !important;
+        font-size: 14px !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        transition: all 0.3s ease !important;
+        box-sizing: border-box;
+    }
+
+        .luxury-form-vault .form-control:focus,
+        .luxury-form-vault select:focus,
+        .luxury-form-vault textarea:focus {
+            outline: none !important;
+            border-color: #dfa883 !important;
+            background: rgba(4, 7, 18, 0.8) !important;
+            box-shadow: 0 0 15px rgba(223, 168, 131, 0.15) !important;
+        }
+
+        /* Dropdown Option fix styling */
+        .luxury-form-vault select option {
+            background-color: #07090e !important;
+            color: #ffffff !important;
+        }
+
+    /* Custom Validation Error Text alignment */
+    .text-danger {
+        font-size: 12px !important;
+        color: #ea868f !important;
+        margin-top: 6px;
+        display: block;
+        font-weight: 300;
+    }
+
+    .luxury-validation-summary {
+        background: rgba(220, 53, 69, 0.08);
+        border: 1px solid rgba(220, 53, 69, 0.25);
+        color: #ea868f;
+        border-radius: 12px;
+        font-size: 13.5px;
+        padding: 14px;
+        margin-bottom: 30px;
+        text-align: left;
+    }
+
+        .luxury-validation-summary ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+    /* Submit Action System */
+    .action-dispatch-panel {
+        margin-top: 35px;
+        text-align: center;
+    }
+
+    .btn-dispatch-luxury {
+        background: linear-gradient(135deg, #dfa883 0%, #c9936e 100%);
+        color: #040712 !important;
+        border: none !important;
+        padding: 16px 40px !important;
+        border-radius: 12px !important;
+        font-family: 'Cinzel', serif !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        letter-spacing: 2px !important;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        text-transform: uppercase;
+        box-shadow: 0 8px 25px rgba(223, 168, 131, 0.2);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .btn-dispatch-luxury:hover {
+            box-shadow: 0 12px 30px rgba(223, 168, 131, 0.4);
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="obsidian-form-container">
+
+    <div class="luxury-form-vault">
+
+        <h2 class="form-headline">Create New <span class="metallic-word">Vacancy</span></h2>
+        <p class="form-abstract">Provision a high-priority recruitment resource target channel into the database cluster core.</p>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            if (!ViewData.ModelState.IsValid)
+            {
+                <div class="luxury-validation-summary">
+                    @Html.ValidationSummary(true, "")
+                </div>
+            }
+
+            <div class="luxury-field-row">
+                <label class="luxury-input-label">Vacancy Specification Title</label>
+                @Html.EditorFor(model => model.Vacancy_Title, new { htmlAttributes = new { @class = "form-control", required = "required", placeholder = "e.g., Senior Systems Architect Cluster" } })
+                @Html.ValidationMessageFor(model => model.Vacancy_Title, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="luxury-field-row">
+                <label class="luxury-input-label">Operational Profile Description</label>
+                @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = "5", required = "required", placeholder = "Detail the core key performance indices and functional system logic mapping for this position..." })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="luxury-field-row">
+                <label class="luxury-input-label">Available Node Openings Count</label>
+                @Html.EditorFor(model => model.Openings_Count, new { htmlAttributes = new { @class = "form-control", type = "number", min = "1", required = "required", placeholder = "1" } })
+                @Html.ValidationMessageFor(model => model.Openings_Count, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="luxury-field-row">
+                <label class="luxury-input-label">Target Organizational Department Division</label>
+                @Html.DropDownList("Department_Id", null, "-- Select Department Segment --", new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(model => model.Department_Id, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="luxury-field-row">
+                <label class="luxury-input-label">Lifecycle End Date (Optional Node Seal)</label>
+                @Html.EditorFor(model => model.Target_Close_Date, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                @Html.ValidationMessageFor(model => model.Target_Close_Date, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="action-dispatch-panel">
+                <button type="submit" class="btn-dispatch-luxury">
+                    <i class="fa-solid fa-folder-plus"></i> Save Vacancy Record
+                </button>
+            </div>
+        }
+
+    </div>
+
+</div>  

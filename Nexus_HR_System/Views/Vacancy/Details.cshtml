@@ -1,0 +1,216 @@
+﻿@model Nexus_HR_System.Models.Vacancy
+
+@{
+    ViewBag.Title = "Vacancy Details";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background-color: #07090e !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Luxury Workspace Wrapper with Navbar Clearance */
+    .obsidian-details-container {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: radial-gradient(circle at bottom right, #0f121d 0%, #07090e 100%);
+        padding: 130px 20px 100px 20px; /* Navbar padding fix */
+        min-height: 90vh;
+        position: relative;
+    }
+
+    /* Premium Matte Glass Information Card */
+    .luxury-details-vault {
+        background: rgba(15, 18, 28, 0.4);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(223, 168, 131, 0.15);
+        border-radius: 28px;
+        padding: 50px 45px;
+        max-width: 800px;
+        width: 100%;
+        margin: 0 auto;
+        box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.02);
+        position: relative;
+        z-index: 2;
+    }
+
+    .vault-headline {
+        font-family: 'Cinzel', serif;
+        color: #ffffff;
+        font-size: 28px;
+        letter-spacing: 2px;
+        margin: 0 0 35px 0;
+        text-align: left;
+        border-bottom: 1px solid rgba(223, 168, 131, 0.15);
+        padding-bottom: 20px;
+    }
+
+    .metallic-word {
+        color: #dfa883;
+        background: linear-gradient(135deg, #f3d1b9 0%, #dfa883 50%, #b87d55 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+    }
+
+    /* Data Presentation Grid Matrix */
+    .luxury-details-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+    }
+
+        .luxury-details-table tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+            .luxury-details-table tr:last-child {
+                border-bottom: none;
+            }
+
+        .luxury-details-table td {
+            padding: 18px 10px;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+    .label-descriptor {
+        font-weight: 600;
+        color: #dfa883;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-size: 12px;
+        width: 30%;
+    }
+
+    .value-output {
+        color: #ffffff;
+        font-weight: 400;
+    }
+
+    /* Premium Status Tags & Badges */
+    .luxury-badge-count {
+        background: rgba(223, 168, 131, 0.12);
+        border: 1px solid rgba(223, 168, 131, 0.3);
+        color: #dfa883;
+        padding: 4px 14px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 13px;
+        display: inline-block;
+    }
+
+    .luxury-status-pill {
+        background: rgba(46, 204, 113, 0.1);
+        border: 1px solid rgba(46, 204, 113, 0.3);
+        color: #2ecc71;
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: inline-block;
+    }
+
+    /* Description Terminal Box */
+    .description-terminal-block {
+        color: #8a94a6;
+        background: rgba(4, 7, 18, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        padding: 20px;
+        border-radius: 14px;
+        line-height: 1.8;
+        font-weight: 300;
+        font-size: 14.5px;
+    }
+
+    /* Navigation Route System */
+    .btn-luxury-back {
+        font-weight: 500;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 14px 28px;
+        border-radius: 12px;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        text-decoration: none !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.02);
+        color: #dfa883 !important;
+        border: 1px solid rgba(223, 168, 131, 0.3);
+        margin-top: 10px;
+    }
+
+        .btn-luxury-back:hover {
+            background: rgba(223, 168, 131, 0.08);
+            border-color: #dfa883;
+            transform: translateX(-4px);
+        }
+</style>
+
+<div class="obsidian-details-container">
+
+    <div class="luxury-details-vault">
+
+        <h2 class="vault-headline"><i class="fa-solid fa-rectangle-list" style="color: #dfa883; margin-right: 12px;"></i> Vacancy <span class="metallic-word">Specifications</span></h2>
+
+        <table class="luxury-details-table">
+            <tbody>
+                <tr>
+                    <td class="label-descriptor">Vacancy ID:</td>
+                    <td class="value-output" style="font-family: monospace; letter-spacing: 1px; color: #8a94a6;">@Model.Vacancy_Id</td>
+                </tr>
+                <tr>
+                    <td class="label-descriptor">Vacancy Title:</td>
+                    <td class="value-output" style="font-size: 16px; font-weight: 600; letter-spacing: 0.5px;">@Model.Vacancy_Title</td>
+                </tr>
+                <tr>
+                    <td class="label-descriptor">Department ID:</td>
+                    <td class="value-output" style="color: #8a94a6;">@Model.Department_Id</td>
+                </tr>
+                <tr>
+                    <td class="label-descriptor">Total Openings:</td>
+                    <td>
+                        <span class="luxury-badge-count">@Model.Openings_Count Active Slots</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-descriptor">Target Close Date:</td>
+                    <td class="value-output" style="color: #ea868f; font-weight: 600;">
+                        @(Model.Target_Close_Date != null ? Convert.ToDateTime(Model.Target_Close_Date).ToString("yyyy-MM-dd") : "N/A Lifecycle")
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-descriptor">Status Node:</td>
+                    <td>
+                        <span class="luxury-status-pill">@Model.Status</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-descriptor" style="vertical-align: top; padding-top: 22px;">Job Description:</td>
+                    <td style="padding-top: 18px;">
+                        <div class="description-terminal-block">
+                            @Model.Description
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="border-top: 1px solid rgba(255,255,255,0.04); padding-top: 25px;">
+            <a href="@Url.Action("Index", "Vacancy")" class="btn-luxury-back">
+                <i class="fa-solid fa-arrow-left-long"></i> Back to Available List
+            </a>
+        </div>
+
+    </div>
+
+</div>

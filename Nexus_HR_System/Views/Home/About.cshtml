@@ -1,0 +1,159 @@
+﻿@{
+    ViewBag.Title = "About Us & Vision";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background-color: #07090e !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Luxury Obsidian Wrapper for About Page */
+    .obsidian-about-wrapper {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: radial-gradient(circle at top left, #0f121d 0%, #07090e 100%);
+        padding: 80px 20px 120px 20px;
+        position: relative;
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Elegant Matte Glass About Container */
+    .luxury-matte-about-card {
+        background: rgba(15, 18, 28, 0.4);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(223, 168, 131, 0.12);
+        border-radius: 28px;
+        padding: 60px 50px;
+        max-width: 900px;
+        width: 100%;
+        margin: 0 auto;
+        box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+        position: relative;
+        z-index: 2;
+        text-align: left;
+    }
+
+    .rose-gold-tag {
+        border: 1px solid rgba(223, 168, 131, 0.3);
+        background: rgba(223, 168, 131, 0.03);
+        color: #dfa883;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        padding: 8px 24px;
+        border-radius: 50px;
+        display: inline-block;
+        margin-bottom: 30px;
+    }
+
+    .about-headline {
+        font-family: 'Cinzel', serif;
+        color: #ffffff;
+        font-weight: 500;
+        font-size: 42px;
+        line-height: 1.3;
+        margin: 0 0 40px 0;
+        letter-spacing: 1px;
+        border-bottom: 1px solid rgba(223, 168, 131, 0.15);
+        padding-bottom: 20px;
+    }
+
+    .metallic-word {
+        color: #dfa883;
+        background: linear-gradient(135deg, #f3d1b9 0%, #dfa883 50%, #b87d55 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+    }
+
+    /* Core Content Block Styling */
+    .vision-content-node {
+        margin-bottom: 40px;
+    }
+
+        .vision-content-node h3 {
+            font-family: 'Cinzel', serif;
+            color: #ffffff;
+            font-size: 20px;
+            letter-spacing: 1.5px;
+            margin: 0 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+            .vision-content-node h3 i {
+                color: #dfa883;
+                font-size: 18px;
+                text-shadow: 0 0 10px rgba(223, 168, 131, 0.4);
+            }
+
+        .vision-content-node p {
+            color: #8a94a6;
+            font-size: 15px;
+            line-height: 1.8;
+            font-weight: 300;
+            margin: 0;
+        }
+
+    /* Back Button Option */
+    .btn-luxury-back {
+        font-weight: 500;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 14px 30px;
+        border-radius: 12px;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        text-decoration: none !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.02);
+        color: #dfa883 !important;
+        border: 1px solid rgba(223, 168, 131, 0.3);
+        margin-top: 15px;
+    }
+
+        .btn-luxury-back:hover {
+            background: rgba(223, 168, 131, 0.08);
+            border-color: #dfa883;
+            transform: translateX(-4px);
+        }
+</style>
+
+<div class="obsidian-about-wrapper">
+
+    <div class="luxury-matte-about-card">
+        <span class="rose-gold-tag">✦ Our Legacy & Philosophy</span>
+        <h2 class="about-headline">Corporate Vision & <span class="metallic-word">Mission</span></h2>
+
+        <div class="vision-content-node">
+            <h3><i class="fa-solid fa-eye"></i> Our Vision</h3>
+            <p>
+                To transform structural resource operations through safe, elegant, and blazing fast data pipelines. We aim to construct an ecosystem where data discrepancies drop to 0% and enterprise scale is just a single click away.
+            </p>
+        </div>
+
+        <div class="vision-content-node" style="margin-bottom: 50px;">
+            <h3><i class="fa-solid fa-rocket"></i> How We Started</h3>
+            <p>
+                Nexus system started as an analytical automation framework designed to clear real-time relational bottlenecks. By replacing traditional cache locks with high-performance operational routes, we engineered a portal where HR managers and enterprise staff experience premium luxury interactions daily.
+            </p>
+        </div>
+
+        <a href="@Url.Action("Index", "Home")" class="btn-luxury-back">
+            <i class="fa-solid fa-arrow-left"></i> Back To Explorer
+        </a>
+    </div>
+
+</div>

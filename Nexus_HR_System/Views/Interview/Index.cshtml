@@ -1,0 +1,335 @@
+﻿@model IEnumerable<Nexus_HR_System.Models.Interview>
+
+@{
+    ViewBag.Title = "Scheduled Interviews";
+    string empNo = Session["EmployeeNo"]?.ToString() ?? "";
+    string deptId = Session["Department_Id"]?.ToString() ?? "";
+    bool isHR = empNo.StartsWith("HR") || deptId == "D0001";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background-color: #07090e !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Luxury Workspace Wrapper with Navbar Clearance */
+    .obsidian-table-container {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: radial-gradient(circle at bottom left, #0f121d 0%, #07090e 100%);
+        padding: 130px 20px 100px 20px; /* Navbar padding layout fix */
+        min-height: 90vh;
+        position: relative;
+    }
+
+    /* Premium Matte Glass Framework Vault */
+    .luxury-datagrid-vault {
+        background: rgba(15, 18, 28, 0.4);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(223, 168, 131, 0.15);
+        border-radius: 24px;
+        padding: 40px;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.02);
+        position: relative;
+        z-index: 2;
+    }
+
+    .vault-headline {
+        font-family: 'Cinzel', serif;
+        color: #ffffff;
+        font-size: 26px;
+        letter-spacing: 2px;
+        margin: 0 0 5px 0;
+        text-align: left;
+    }
+
+    .metallic-word {
+        color: #dfa883;
+        background: linear-gradient(135deg, #f3d1b9 0%, #dfa883 50%, #b87d55 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+    }
+
+    .vault-divider {
+        border-color: rgba(223, 168, 131, 0.15) !important;
+        margin-top: 15px;
+        margin-bottom: 30px;
+    }
+
+    /* Notification Engine Styles */
+    .luxury-alert {
+        padding: 16px 20px;
+        border-radius: 12px;
+        font-size: 14px;
+        margin-bottom: 25px;
+        font-weight: 400;
+        letter-spacing: 0.5px;
+        border: 1px solid transparent;
+    }
+
+    .luxury-alert-success {
+        background: rgba(46, 204, 113, 0.1);
+        border-color: rgba(46, 204, 113, 0.3);
+        color: #2ecc71;
+    }
+
+    .luxury-alert-danger {
+        background: rgba(234, 134, 143, 0.1);
+        border-color: rgba(234, 134, 143, 0.3);
+        color: #ea868f;
+    }
+
+    /* Responsive Data Matrix Layout */
+    .luxury-responsive-wrapper {
+        overflow-x: auto;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: rgba(4, 7, 18, 0.2);
+    }
+
+    .luxury-datagrid {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        margin: 0;
+    }
+
+        .luxury-datagrid thead {
+            background: rgba(15, 18, 28, 0.8);
+            border-bottom: 1px solid rgba(223, 168, 131, 0.2);
+        }
+
+        .luxury-datagrid th {
+            font-family: 'Cinzel', serif;
+            color: #dfa883;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 18px 20px;
+        }
+
+        .luxury-datagrid tbody tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            transition: background-color 0.3s ease;
+        }
+
+            .luxury-datagrid tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            .luxury-datagrid tbody tr:hover {
+                background-color: rgba(223, 168, 131, 0.02);
+            }
+
+        .luxury-datagrid td {
+            padding: 16px 20px;
+            color: #ffffff;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+    /* Column Styles */
+    .node-monospace {
+        font-family: monospace;
+        letter-spacing: 1px;
+        color: #8a94a6;
+    }
+
+    .time-badge {
+        color: #ffffff;
+        font-weight: 500;
+        background: rgba(255,255,255,0.04);
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255,255,255,0.05);
+        font-size: 13px;
+        display: inline-block;
+    }
+
+    /* Premium Status Tags */
+    .status-pill-base {
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .status-pill-Pending {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #8a94a6;
+    }
+
+    .status-pill-Passed {
+        background: rgba(46, 204, 113, 0.1);
+        border: 1px solid rgba(46, 204, 113, 0.3);
+        color: #2ecc71;
+    }
+
+    .status-pill-Failed {
+        background: rgba(220, 53, 69, 0.1);
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        color: #ea868f;
+    }
+
+    .status-pill-Shortlisted {
+        background: rgba(241, 196, 15, 0.1);
+        border: 1px solid rgba(241, 196, 15, 0.3);
+        color: #f1c40f;
+    }
+
+    /* Forms styling inside cell matrix */
+    .luxury-inline-action-form {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+    }
+
+        .luxury-inline-action-form select {
+            background: rgba(4, 7, 18, 0.6) !important;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            padding: 8px 12px !important;
+            border-radius: 8px !important;
+            color: #ffffff !important;
+            font-size: 13px !important;
+            outline: none !important;
+            min-width: 140px;
+            transition: all 0.3s ease;
+        }
+
+            .luxury-inline-action-form select:focus {
+                border-color: #dfa883 !important;
+            }
+
+            .luxury-inline-action-form select option {
+                background-color: #07090e !important;
+                color: #ffffff !important;
+            }
+
+    .btn-node-update {
+        background: linear-gradient(135deg, #dfa883 0%, #c9936e 100%);
+        color: #040712 !important;
+        border: none !important;
+        padding: 9px 18px !important;
+        border-radius: 8px !important;
+        font-family: 'Cinzel', serif !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+    }
+
+        .btn-node-update:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(223, 168, 131, 0.25);
+        }
+</style>
+
+<div class="obsidian-table-container">
+
+    <div class="luxury-datagrid-vault">
+
+        <h2 class="vault-headline">Interviews & <span class="metallic-word">Feedback</span> Console</h2>
+        <hr class="vault-divider" />
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="luxury-alert luxury-alert-success"><i class="fa-solid fa-circle-check"></i> @TempData["SuccessMessage"]</div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="luxury-alert luxury-alert-danger"><i class="fa-solid fa-triangle-exclamation"></i> @TempData["ErrorMessage"]</div>
+        }
+
+        <div class="luxury-responsive-wrapper">
+            <table class="luxury-datagrid">
+                <thead>
+                    <tr>
+                        <th>Applicant ID</th>
+                        <th>Vacancy ID</th>
+                        <th>Interviewer ID</th>
+                        <th>Date Matrix</th>
+                        <th>Timing Sequence</th>
+                        <th style="min-width: 260px;">Action / Feedback Terminal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="node-monospace">@item.Applicant_Id</td>
+                            <td class="node-monospace">@item.Vacancy_Id</td>
+                            <td class="node-monospace">@item.Interviewer_No</td>
+                            <td style="color: #dfa883; font-weight: 500;">
+                                <i class="fa-regular fa-calendar-days" style="margin-right: 6px; opacity: 0.5;"></i>@item.Interview_Date.ToString("yyyy-MM-dd")
+                            </td>
+                            <td>
+                                <span class="time-badge">
+                                    <i class="fa-regular fa-clock" style="margin-right: 6px; opacity: 0.5;"></i>@item.Start_Time.ToString(@"hh\:mm") - @item.End_Time.ToString(@"hh\:mm")
+                                </span>
+                            </td>
+                            <td>
+                                @{
+                                    string currentStatus = "Pending";
+
+                                    // 🌟 LIVE DB QUERY TO FETCH LATEST APPLICANT STATUS DIRECTLY
+                                    using (var dbContext = new Nexus_HR_System.Models.Nexus_HR_DBEntities1())
+                                    {
+                                        var applicant = dbContext.Applicants.AsNoTracking().FirstOrDefault(a => a.Applicant_Id == item.Applicant_Id);
+                                        if (applicant != null && !string.IsNullOrEmpty(applicant.Status))
+                                        {
+                                            currentStatus = applicant.Status;
+                                        }
+                                    }
+                                }
+
+                                @if (!isHR)
+                                {
+                                    <span class="status-pill-base status-pill-@currentStatus">
+                                        @currentStatus
+                                    </span>
+                                }
+                                else
+                                {
+                                    using (Html.BeginForm("UpdateStatus", "Interview", FormMethod.Post, new { @class = "luxury-inline-action-form" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="applicantId" value="@item.Applicant_Id" />
+                                        <input type="hidden" name="vacancyId" value="@item.Vacancy_Id" />
+
+                                        <select name="newStatus" required>
+                                            <option value="Pending" @(currentStatus == "Pending" ? "selected" : "")>Pending</option>
+                                            <option value="Passed" @(currentStatus == "Passed" ? "selected" : "")>Passed</option>
+                                            <option value="Failed" @(currentStatus == "Failed" ? "selected" : "")>Failed</option>
+                                            <option value="Shortlisted" @(currentStatus == "Shortlisted" ? "selected" : "")>Shortlisted</option>
+                                        </select>
+                                        <button type="submit" class="btn-node-update">Update</button>
+                                    }
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,257 @@
+﻿@model dynamic
+
+@{
+    ViewBag.Title = "Dashboard - Nexus HR";
+    string empNo = Session["EmployeeNo"]?.ToString() ?? "";
+    string empName = Session["EmployeeName"]?.ToString() ?? "";
+    string deptId = Session["Department_Id"]?.ToString() ?? "";
+
+    bool isHR = empNo.StartsWith("HR") || deptId == "D0001";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        background-color: #07090e !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Luxury Obsidian Workspace Layout */
+    .obsidian-dashboard-container {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: radial-gradient(circle at bottom left, #0f121d 0%, #07090e 100%);
+        padding: 120px 20px 100px 20px; /* 👈 Yahan top padding barha di hai */
+        min-height: 90vh;
+        position: relative;
+    }
+
+    /* Executive Jumbotron Upgrade */
+    .luxury-welcome-banner {
+        background: rgba(15, 18, 28, 0.4);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(223, 168, 131, 0.15);
+        border-radius: 24px;
+        padding: 50px 40px;
+        max-width: 1100px;
+        margin: 0 auto 50px auto;
+        text-align: left;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.01);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+    }
+
+    @@media (max-width: 768px) {
+        .luxury-welcome-banner {
+            flex-direction: column;
+            text-align: center;
+            align-items: center;
+        }
+    }
+
+    .welcome-text-side h2 {
+        font-family: 'Cinzel', serif;
+        color: #ffffff;
+        font-size: 32px;
+        margin: 0 0 10px 0;
+        letter-spacing: 1px;
+    }
+
+    .metallic-word {
+        color: #dfa883;
+        background: linear-gradient(135deg, #f3d1b9 0%, #dfa883 50%, #b87d55 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+    }
+
+    .role-badge-pill {
+        border: 1px solid rgba(223, 168, 131, 0.3);
+        background: rgba(223, 168, 131, 0.05);
+        color: #dfa883;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2.5px;
+        padding: 6px 18px;
+        border-radius: 50px;
+        display: inline-block;
+    }
+
+    /* Section Sub-heading styling */
+    .dashboard-grid-title {
+        max-width: 1100px;
+        margin: 0 auto 30px auto;
+        font-family: 'Cinzel', serif;
+        color: #ffffff;
+        font-size: 20px;
+        letter-spacing: 2px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+        .dashboard-grid-title i {
+            color: #dfa883;
+            font-size: 18px;
+        }
+
+    /* Command Action Grid */
+    .action-control-matrix {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    /* Glass Action Controls Buttons */
+    .btn-console-luxury-node {
+        background: rgba(15, 18, 28, 0.3);
+        border: 1px solid rgba(223, 168, 131, 0.08);
+        border-radius: 18px;
+        padding: 35px 25px;
+        text-decoration: none !important;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        text-align: left;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .btn-console-luxury-node i {
+            font-size: 26px;
+            color: #dfa883;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+            text-shadow: 0 0 10px rgba(223, 168, 131, 0.2);
+        }
+
+        .btn-console-luxury-node h4 {
+            color: #ffffff;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            margin: 0 0 8px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-console-luxury-node p {
+            color: #8a94a6;
+            font-size: 13px;
+            margin: 0;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* Hover States for Interactive Panel Nodes */
+        .btn-console-luxury-node:hover {
+            background: rgba(15, 18, 28, 0.6);
+            border-color: rgba(223, 168, 131, 0.35);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+            .btn-console-luxury-node:hover i {
+                transform: scale(1.1) rotate(5deg);
+            }
+
+    /* Distinct highlighting option for critical links */
+    .node-highlight-primary {
+        border-color: rgba(223, 168, 131, 0.25);
+        background: linear-gradient(135deg, rgba(223, 168, 131, 0.02) 0%, rgba(15, 18, 28, 0.4) 100%);
+    }
+</style>
+
+<div class="obsidian-dashboard-container">
+
+    <div class="luxury-welcome-banner">
+        <div class="welcome-text-side">
+            <h2>Welcome Back, <span class="metallic-word">@empName</span></h2>
+            <div style="color: #8a94a6; font-size: 14px; font-weight: 300;">
+                System Instance Active — ID Reference Terminal: <strong style="color: #ffffff;">@empNo</strong>
+            </div>
+        </div>
+        <div>
+            <span class="role-badge-pill">
+                <i class="fa-solid fa-shield-halved" style="margin-right: 6px;"></i> @(isHR ? "HR Manager Account" : "Technical Operator")
+            </span>
+        </div>
+    </div>
+
+    @if (isHR)
+    {
+        <h3 class="dashboard-grid-title">
+            <i class="fa-solid fa-cubes-stacked"></i> HR Management Control Core
+        </h3>
+
+        <div class="action-control-matrix">
+
+            <a href="@Url.Action("Create", "Vacancy")" class="btn-console-luxury-node node-highlight-primary">
+                <i class="fa-solid fa-folder-plus"></i>
+                <h4>Create Vacancy</h4>
+                <p>Initialize and dispatch a new corporate workflow requirement slot.</p>
+            </a>
+
+            <a href="@Url.Action("Index", "Vacancy")" class="btn-console-luxury-node">
+                <i class="fa-solid fa-folder-tree"></i>
+                <h4>All Vacancies</h4>
+                <p>Browse, audit, and alter active operational open position listings.</p>
+            </a>
+
+            <a href="@Url.Action("Create", "Applicant")" class="btn-console-luxury-node">
+                <i class="fa-solid fa-id-card-clip"></i>
+                <h4>Register Applicant</h4>
+                <p>Ingest and index a new talent asset file structure into the cloud cache.</p>
+            </a>
+
+            <a href="@Url.Action("Create", "Mapping")" class="btn-console-luxury-node">
+                <i class="fa-solid fa-network-wired"></i>
+                <h4>Map Applicant</h4>
+                <p>Link a verified talent target to an ongoing corporate project assignment node.</p>
+            </a>
+
+            <a href="@Url.Action("Create", "Interview")" class="btn-console-luxury-node node-highlight-primary">
+                <i class="fa-solid fa-calendar-plus"></i>
+                <h4>Schedule Interview</h4>
+                <p>Deploy a dual-notified timeline sync record for a candidate validation round.</p>
+            </a>
+
+            <a href="@Url.Action("Index", "Interview")" class="btn-console-luxury-node">
+                <i class="fa-solid fa-eye"></i>
+                <h4>View Interviews</h4>
+                <p>Track statuses, evaluations, and logs from scheduled review sessions.</p>
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <h3 class="dashboard-grid-title">
+            <i class="fa-solid fa-terminal"></i> Technical Evaluation Panel
+        </h3>
+
+        <div class="action-control-matrix" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+
+            <a href="@Url.Action("Index", "Interview")" class="btn-console-luxury-node node-highlight-primary">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <h4>Assigned Interviews</h4>
+                <p>Access lists, documentation, and grading logs for scheduled evaluation panels.</p>
+            </a>
+
+            <a href="@Url.Action("Index", "Vacancy")" class="btn-console-luxury-node">
+                <i class="fa-solid fa-briefcase"></i>
+                <h4>Active Requirements</h4>
+                <p>Audit standard operating skills and job profiles currently tracking across teams.</p>
+            </a>
+
+        </div>
+    }
+
+</div>
